@@ -8,6 +8,7 @@ return {
 			"vimdoc",
 			"javascript",
 			"typescript",
+			"tsx",
 			"c",
 			"lua",
 			"rust",
