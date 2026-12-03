@@ -32,28 +32,22 @@ autocmd("TextYankPost", {
 	end,
 })
 
-local function filter(arr, fn)
-	if type(arr) ~= "table" then
-		return arr
-	end
-	local filtered = {}
-	for k, v in pairs(arr) do
-		if fn(v, k, arr) then
-			table.insert(filtered, v)
-		end
-	end
-	return filtered
-end
-
 local function typescript_on_definition_list(options)
 	local items = options.items
+	if #items == 0 then
+		return
+	end
 	if #items > 1 then
-		items = filter(items, function(definition)
-			return string.match(definition.filename, "node_modules/@types/react/index.d.ts") == nil
-		end)
+		local filtered = vim.tbl_filter(function(definition)
+			local filename = definition.filename or ""
+			return not filename:find("node_modules/@types/react/index.d.ts", 1, true)
+		end, items)
+		if #filtered > 0 then
+			items = filtered
+		end
 	end
 	vim.fn.setqflist({}, " ", { title = options.title, items = items, context = options.context })
-	vim.api.nvim_command("cfirst") -- or maybe you want 'copen' instead of 'cfirst'
+	vim.cmd.cfirst()
 end
 
 autocmd("LspAttach", {
