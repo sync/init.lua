@@ -32,12 +32,6 @@ autocmd("TextYankPost", {
 	end,
 })
 
-autocmd({ "BufWritePre" }, {
-	group = dblechocGroup,
-	pattern = "*",
-	command = [[%s/\s\+$//e]],
-})
-
 local function filter(arr, fn)
 	if type(arr) ~= "table" then
 		return arr
